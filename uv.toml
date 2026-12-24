@@ -1,0 +1,3 @@
+# Keep the files of every .venv in uv's cache and leave a link in the project.
+# A large environment has tens of thousands of files, which is too many for a network drive.
+preview-features = ["centralized-project-envs"]
