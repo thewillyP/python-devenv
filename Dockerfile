@@ -47,4 +47,9 @@ RUN UV_TOOL_DIR=/opt/uv-tools UV_TOOL_BIN_DIR=/usr/local/bin \
 COPY uv.toml /etc/uv/uv.toml
 COPY --chmod=755 devserver /usr/local/bin/devserver
 
+LABEL org.opencontainers.image.source=https://github.com/thewillyP/python-devenv \
+    org.opencontainers.image.url=https://github.com/thewillyP/python-devenv \
+    org.opencontainers.image.title=python-devenv \
+    org.opencontainers.image.description="Python development environment for Docker and Singularity"
+
 CMD ["bash"]
