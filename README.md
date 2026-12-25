@@ -3,7 +3,8 @@
 A development environment for Python projects: Python 3.13, uv, git, SSH, JupyterLab, the AWS command line tools and a C
 compiler. It contains no project packages. Each project keeps its own in `pyproject.toml` and `uv.lock`.
 
-The same image runs with Docker and with Singularity or Apptainer.
+The same image runs with Docker and with Singularity or Apptainer, on Intel and AMD chips and on ARM chips such as
+Apple's. Each computer downloads the build for its own chip.
 
 | tag | |
 |---|---|

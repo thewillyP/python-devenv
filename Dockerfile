@@ -31,14 +31,14 @@ RUN apt-get update \
     && mkdir -p /run/sshd
 
 RUN gpg --keyserver hkps://keyserver.ubuntu.com --recv-keys A6310ACC4672475C \
-    && curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o awscliv2.zip \
-    && curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip.sig" -o awscliv2.sig \
+    && curl "https://awscli.amazonaws.com/awscli-exe-linux-$(uname -m).zip" -o awscliv2.zip \
+    && curl "https://awscli.amazonaws.com/awscli-exe-linux-$(uname -m).zip.sig" -o awscliv2.sig \
     && gpg --verify awscliv2.sig awscliv2.zip \
     && unzip -q awscliv2.zip \
     && ./aws/install \
     && rm -rf awscliv2.zip awscliv2.sig aws
 
-RUN curl -fsSL "https://github.com/99designs/aws-vault/releases/download/v7.2.0/aws-vault-linux-amd64" -o /usr/local/bin/aws-vault \
+RUN curl -fsSL "https://github.com/99designs/aws-vault/releases/download/v7.2.0/aws-vault-linux-$(dpkg --print-architecture)" -o /usr/local/bin/aws-vault \
     && chmod +x /usr/local/bin/aws-vault
 
 RUN UV_TOOL_DIR=/opt/uv-tools UV_TOOL_BIN_DIR=/usr/local/bin \
